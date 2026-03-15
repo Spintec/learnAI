@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quest - Learn AI Through Play</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation Bar -->
+    <header id="top-bar">
+      <div class="top-bar-left">
+        <button id="nav-home" class="nav-btn active" title="Home">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="app-title">AI Quest</div>
+      </div>
+      <div class="top-bar-center">
+        <div class="streak-badge" id="streak-badge" title="Daily Streak">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2c1 4-2 6-2 10 0 3 2 5 2 5s2-2 2-5c0-4-3-6-2-10z" fill="#FF6B35" stroke="#FF6B35" stroke-width="1"/></svg>
+          <span id="streak-count">0</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="xp-display">
+          <span class="xp-icon">XP</span>
+          <span id="total-xp">0</span>
+        </div>
+        <div class="level-badge" id="level-badge">
+          <span id="player-level">1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- XP Progress Bar (below top bar) -->
+    <div id="xp-bar-container">
+      <div id="xp-bar-fill"></div>
+      <span id="xp-bar-text"></span>
+    </div>
+
+    <!-- Main Content Views -->
+    <main id="main-content">
+
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <div class="dashboard-hero">
+          <h1>Welcome back, <span id="player-name">Learner</span>!</h1>
+          <p class="subtitle" id="dashboard-subtitle">Continue your AI learning journey</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-lessons">0</div>
+            <div class="stat-label">Lessons</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-quizzes">0</div>
+            <div class="stat-label">Quizzes Aced</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-achievements">0</div>
+            <div class="stat-label">Achievements</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Learning Paths</h2>
+        <div id="paths-container" class="paths-grid"></div>
+
+        <h2 class="section-title">Recent Achievements</h2>
+        <div id="recent-achievements" class="achievements-row"></div>
+      </section>
+
+      <!-- Path View -->
+      <section id="view-path" class="view">
+        <button class="back-btn" id="btn-back-dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19 12H5m0 0l7 7m-7-7l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div id="path-header" class="path-header">
+          <h1 id="path-title"></h1>
+          <p id="path-description"></p>
+          <div class="path-progress">
+            <div class="progress-bar"><div id="path-progress-fill" class="progress-fill"></div></div>
+            <span id="path-progress-text"></span>
+          </div>
+        </div>
+        <div id="lessons-list" class="lessons-list"></div>
+      </section>
+
+      <!-- Lesson View -->
+      <section id="view-lesson" class="view">
+        <button class="back-btn" id="btn-back-path">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19 12H5m0 0l7 7m-7-7l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to Path
+        </button>
+        <div id="lesson-content" class="lesson-content"></div>
+        <div class="lesson-footer">
+          <button id="btn-start-quiz" class="btn-primary btn-large">Take the Quiz</button>
+        </div>
+      </section>
+
+      <!-- Quiz View -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-header">
+          <h2 id="quiz-title">Quiz</h2>
+          <div class="quiz-progress">
+            Question <span id="quiz-current">1</span> of <span id="quiz-total">3</span>
+          </div>
+          <div class="progress-bar quiz-progress-bar"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+        </div>
+        <div id="quiz-question-container" class="quiz-question-container">
+          <p id="quiz-question" class="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+          <button id="btn-next-question" class="btn-primary hidden">Next Question</button>
+        </div>
+      </section>
+
+      <!-- Quiz Results View -->
+      <section id="view-results" class="view">
+        <div class="results-container">
+          <div id="results-icon" class="results-icon"></div>
+          <h1 id="results-title"></h1>
+          <p id="results-subtitle"></p>
+          <div class="results-stats">
+            <div class="result-stat">
+              <div id="results-score" class="result-value"></div>
+              <div class="result-label">Score</div>
+            </div>
+            <div class="result-stat">
+              <div id="results-xp" class="result-value"></div>
+              <div class="result-label">XP Earned</div>
+            </div>
+          </div>
+          <div id="results-achievements" class="results-achievements"></div>
+          <button id="btn-results-continue" class="btn-primary btn-large">Continue</button>
+        </div>
+      </section>
+
+      <!-- Achievements View -->
+      <section id="view-achievements" class="view">
+        <h1>Achievements</h1>
+        <div id="all-achievements" class="achievements-grid"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav">
+      <button class="bottom-nav-btn active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-btn" data-view="achievements">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3h14a1 1 0 011 1v2.5a5.5 5.5 0 01-3.5 5.1L12 14l-4.5-2.4A5.5 5.5 0 014 6.5V4a1 1 0 011-1zm2 18h10m-5-4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Achievements</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+      <div class="toast-content">
+        <span id="toast-icon"></span>
+        <span id="toast-message"></span>
+      </div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div id="level-up-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content level-up-content">
+        <div class="level-up-icon">
+          <svg viewBox="0 0 24 24" width="64" height="64"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#FFD700" stroke="#FFA000" stroke-width="1"/></svg>
+        </div>
+        <h2>Level Up!</h2>
+        <div id="level-up-number" class="level-up-number"></div>
+        <p id="level-up-message"></p>
+        <button id="btn-level-up-close" class="btn-primary">Awesome!</button>
+      </div>
+    </div>
+
+    <!-- Name Entry Modal (first visit) -->
+    <div id="name-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content name-modal-content">
+        <h2>Welcome to AI Quest!</h2>
+        <p>Learn about AI through interactive lessons and quizzes. Earn XP, level up, and unlock achievements!</p>
+        <div class="name-input-group">
+          <label for="input-name">What should we call you?</label>
+          <input type="text" id="input-name" placeholder="Enter your name" maxlength="20" autocomplete="off">
+        </div>
+        <button id="btn-start-journey" class="btn-primary btn-large">Start Learning</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
